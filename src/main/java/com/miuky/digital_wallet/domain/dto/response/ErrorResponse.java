@@ -1,5 +1,7 @@
 package com.miuky.digital_wallet.domain.dto.response;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.datatype.jsr310.ser.InstantSerializer;
 import com.miuky.digital_wallet.exception.ErrorCode;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.Builder;
@@ -8,6 +10,7 @@ import java.time.Instant;
 
 @Builder
 public record ErrorResponse(
+        @JsonSerialize(using = InstantSerializer.class)
         Instant timestamp,
         int code,
         String message,

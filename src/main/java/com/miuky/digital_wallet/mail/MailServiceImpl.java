@@ -18,8 +18,9 @@ import org.thymeleaf.context.Context;
 import java.math.BigDecimal;
 import java.util.Collections;
 
-@Service @Slf4j
-public class MailServiceImpl implements IMailService{
+@Service
+@Slf4j
+public class MailServiceImpl implements IMailService {
     @Value("${apiKey}")
     private String apiKey;
     private final TemplateEngine templateEngine;

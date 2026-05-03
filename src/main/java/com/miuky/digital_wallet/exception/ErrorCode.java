@@ -6,29 +6,25 @@ import org.springframework.http.HttpStatusCode;
 
 @Getter
 public enum ErrorCode {
-    /**
-        10xx: Lỗi chung hệ thống (Validation, System Error)
-        20xx: Lỗi liên quan đến User/Auth
-        30xx: Lỗi liên quan đến Order/Payment
-        40xx: Lỗi liên quan đến Product
-    **/
-    USER_NOT_FOUND(2001, "User not found", HttpStatus.NOT_FOUND),
-    EMAIL_ALREADY_EXISTED(2002, "Email already registered", HttpStatus.CONFLICT),
-    PHONE_ALREADY_EXISTED(2002, "Phone already existed", HttpStatus.CONFLICT),
-    SEND_EMAIL_ERROR(1001, "Cannot send email, please try again", HttpStatus.NOT_ACCEPTABLE),
-    INTERNAL_SERVER_ERROR(1005, "System error!!!", HttpStatus.INTERNAL_SERVER_ERROR),
-    OTP_NOT_FOUND(2003, "OTP not found", HttpStatus.NOT_FOUND),
-    INVALID_OTP(2004, "Invalid otp", HttpStatus.UNAUTHORIZED),
-    OTP_EXPIRED(2005, "OTP was expired", HttpStatus.UNAUTHORIZED),
-    INVALID_CREDENTIALS(2006, "INVALID_PASSWORD_OR_EMAIL", HttpStatus.UNAUTHORIZED),
-    USER_UNAUTHORIZED(2007, "User unauthorized", HttpStatus.UNAUTHORIZED),
-    TRANSACTION_NOT_FOUND(2008, "Transaction not found", HttpStatus.NOT_FOUND),
-    INSUFFICIENT_BALANCE(3001, "Transaction declined due to insufficient funds", HttpStatus.NOT_ACCEPTABLE),
-    TRANSACTION_ALREADY_PROCESSED(3002, "Transaction was already processed", HttpStatus.NOT_ACCEPTABLE),
-    INVALID_TOKEN(2009, "Invalid or expired token", HttpStatus.UNAUTHORIZED),
-    INVALID_QUERY_FIELD(400, "The attribute field is invalid or not found", HttpStatus.NOT_ACCEPTABLE),
-    DATA_CONFLICT(409, "The information already exists or is inconsistently linked", HttpStatus.CONFLICT),
-    DATABASE_ERROR(500, "An unexpected error occurred in the data layer", HttpStatus.INTERNAL_SERVER_ERROR);
+    INTERNAL_SERVER_ERROR(1000, "An unexpected server error occurred.", HttpStatus.INTERNAL_SERVER_ERROR),
+    DATABASE_ERROR(1001, "A data layer error occurred.", HttpStatus.INTERNAL_SERVER_ERROR),
+    SEND_EMAIL_ERROR(1002, "Failed to send email. Please try again later.", HttpStatus.SERVICE_UNAVAILABLE),
+    INVALID_QUERY_FIELD(1003, "The requested attribute field is invalid.", HttpStatus.BAD_REQUEST),
+    FORBIDDEN(1004, "You do not have permission to access this resource.", HttpStatus.FORBIDDEN),
+    USER_UNAUTHORIZED(2000, "Authentication required to access this resource.", HttpStatus.UNAUTHORIZED),
+    INVALID_CREDENTIALS(2001, "Invalid email or password.", HttpStatus.UNAUTHORIZED),
+    INVALID_TOKEN(2002, "Token is invalid or has expired.", HttpStatus.UNAUTHORIZED),
+    USER_NOT_FOUND(2003, "User could not be found.", HttpStatus.NOT_FOUND),
+    EMAIL_ALREADY_EXISTED(2004, "Email is already registered.", HttpStatus.CONFLICT),
+    PHONE_ALREADY_EXISTED(2005, "Phone number is already registered.", HttpStatus.CONFLICT),
+    OTP_NOT_FOUND(2006, "OTP record not found.", HttpStatus.NOT_FOUND),
+    INVALID_OTP(2007, "The provided OTP is incorrect.", HttpStatus.BAD_REQUEST),
+    OTP_EXPIRED(2008, "The OTP has expired.", HttpStatus.BAD_REQUEST),
+    TRANSACTION_NOT_FOUND(3000, "Transaction record not found.", HttpStatus.NOT_FOUND),
+    INSUFFICIENT_BALANCE(3001, "Insufficient funds to complete the transaction.", HttpStatus.BAD_REQUEST),
+    TRANSACTION_ALREADY_PROCESSED(3002, "This transaction has already been processed.", HttpStatus.CONFLICT),
+    DATA_CONFLICT(3003, "Data inconsistency detected during transaction.", HttpStatus.CONFLICT),
+    PRODUCT_NOT_FOUND(4000, "Product could not be found.", HttpStatus.NOT_FOUND);
 
     private final int code;
     private final String message;

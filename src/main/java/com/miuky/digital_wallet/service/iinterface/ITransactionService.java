@@ -9,9 +9,14 @@ import com.miuky.digital_wallet.domain.dto.transaction.WithdrawRequest;
 
 public interface ITransactionService {
     ApiResponse<?> sendTransferOtp(TransferEmailOtp req);
+
     ApiResponse<?> sendWithdrawOtp(WithdrawEmailOtp req);
+
     ApiResponse<?> transfer(TransferRequest req);
+
     ApiResponse<?> withdraw(WithdrawRequest req);
+
     ApiResponse<?> deposit(DepositRequest req);
+
     ApiResponse<?> completeDeposit(Long transactionId, boolean paymentSuccess);
 }

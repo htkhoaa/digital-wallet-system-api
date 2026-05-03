@@ -1,5 +1,6 @@
 package com.miuky.digital_wallet.jwt;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.miuky.digital_wallet.domain.dto.response.ApiResponse;
 import com.miuky.digital_wallet.domain.dto.response.ErrorResponse;
 import com.miuky.digital_wallet.exception.AppException;
@@ -14,14 +15,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
-import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 
-@Service @RequiredArgsConstructor
+@Component
+@RequiredArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {
     private final UserRepository userRepo;
     private final JwtService jwtService;
@@ -29,45 +30,36 @@ public class JwtFilter extends OncePerRequestFilter {
     private final ObjectMapper mapper;
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String uri = request.getRequestURI();
+        return uri.startsWith("/v3/api-docs") ||
+                uri.startsWith("/swagger-ui") ||
+                uri.startsWith("/favicon.ico") ||
+                uri.startsWith("/digitalWallet/entry/");
+    }
+
+    @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        String reqUri = request.getRequestURI();
         String token = getTokenFromRequest(request);
 
-        System.out.println(reqUri);
-        if (reqUri.equals("/digitalWallet/entry/verify") || reqUri.equals("/digitalWallet/entry/reset") ||
-            reqUri.equals("/digitalWallet/entry/register") || reqUri.equals("/digitalWallet/entry/login") ||
-                reqUri.equals("/digitalWallet/entry/forgotPassword")) {
-            filterChain.doFilter(request, response);
-            System.out.println("Đây");
+        try {
+            if (token == null) throw new AppException(ErrorCode.FORBIDDEN);
+            String email = jwtService.getEmail(token);
+            if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                userRepo.findByEmail(email).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+            }
+
+            if (jwtService.validateToken(token, email)) {
+                UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+                UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
+                        userDetails, null, userDetails.getAuthorities());
+                SecurityContextHolder.getContext().setAuthentication(auth);
+            }
+        } catch (AppException ex) {
+            sendErrorResponse(request, response, ex);
             return;
         }
-        System.out.println("ALO");
-
-        if (token != null) {
-            System.out.println(token);
-            try {
-                String email = jwtService.getEmail(token);
-                if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                    userRepo.findByEmail(email).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
-                }
-                System.out.println("OK");
-                if (jwtService.validateToken(token, email)) {
-                    System.out.println("OK1");
-
-                    UserDetails userDetails = userDetailsService.loadUserByUsername(email);
-                    UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
-                            userDetails, null, userDetails.getAuthorities());
-                    SecurityContextHolder.getContext().setAuthentication(auth);
-                }
-
-            } catch (AppException ex) {
-                sendErrorResponse(request, response, ex);
-                return;
-            }
-            System.out.println("do filtera");
-        }
         filterChain.doFilter(request, response);
-        System.out.println("do filterb");
     }
 
     private void sendErrorResponse(HttpServletRequest request, HttpServletResponse response, AppException ex) throws IOException {

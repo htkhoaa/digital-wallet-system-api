@@ -2,7 +2,6 @@ package com.miuky.digital_wallet.util;
 
 import com.miuky.digital_wallet.domain.entity.OtpVerification;
 import com.miuky.digital_wallet.exception.AppException;
-import com.miuky.digital_wallet.repository.UserRepository;
 
 import java.security.SecureRandom;
 import java.time.Instant;

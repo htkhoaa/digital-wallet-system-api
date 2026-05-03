@@ -9,9 +9,14 @@ import com.miuky.digital_wallet.domain.dto.response.ApiResponse;
 
 public interface IAuthService {
     ApiResponse<?> register(RegisterRequest req);
+
     ApiResponse<?> login(LoginRequest req);
+
     ApiResponse<?> sendVerifyOtp(VerifyEmailOtp req);
+
     ApiResponse<?> sendResetOtp(ResetEmailOtp req);
+
     ApiResponse<?> resetAccountPassword(ResetPassword req);
+
     ApiResponse<?> me();
 }

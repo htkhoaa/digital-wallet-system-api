@@ -2,7 +2,6 @@ package com.miuky.digital_wallet.domain.dto.response;
 
 import lombok.Builder;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 
 import java.util.List;
 

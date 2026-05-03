@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Builder
-public record TransactionResponse (
+public record TransactionResponse(
         String senderUsername,
         String receiverUsername,
         BigDecimal amount,

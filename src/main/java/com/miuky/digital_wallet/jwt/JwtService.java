@@ -7,6 +7,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
@@ -44,7 +45,7 @@ public class JwtService {
     }
 
     public boolean validateToken(String token, String email) {
-       return getEmail(token).equals(email) && getExpiration(token).after(new Date());
+        return getEmail(token).equals(email) && getExpiration(token).after(new Date());
     }
 
     private <T> T extractClaim(String token, Function<Claims, T> claimResolver) {
