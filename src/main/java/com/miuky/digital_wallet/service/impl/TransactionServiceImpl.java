@@ -3,10 +3,7 @@ package com.miuky.digital_wallet.service.impl;
 import com.miuky.digital_wallet.domain.dto.otp.TransferEmailOtp;
 import com.miuky.digital_wallet.domain.dto.otp.WithdrawEmailOtp;
 import com.miuky.digital_wallet.domain.dto.response.ApiResponse;
-import com.miuky.digital_wallet.domain.dto.transaction.DepositRequest;
-import com.miuky.digital_wallet.domain.dto.transaction.TransferOtpResponse;
-import com.miuky.digital_wallet.domain.dto.transaction.TransferRequest;
-import com.miuky.digital_wallet.domain.dto.transaction.WithdrawRequest;
+import com.miuky.digital_wallet.domain.dto.transaction.*;
 import com.miuky.digital_wallet.domain.dto.wallet.WalletResponse;
 import com.miuky.digital_wallet.domain.entity.OtpVerification;
 import com.miuky.digital_wallet.domain.entity.Transaction;
@@ -104,7 +101,7 @@ public class TransactionServiceImpl implements ITransactionService {
 
         transactionRepo.save(transaction);
 
-        return ApiResponse.success(transaction.getId(), "Deposit request created. Please complete payment.");
+        return ApiResponse.success(new RequestDepositResponse(transaction.getId()), "Deposit request created. Please complete payment.");
     }
 
     @Transactional

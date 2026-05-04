@@ -16,7 +16,7 @@ import java.time.Instant;
 @NoArgsConstructor
 @SuperBuilder
 public class User extends BaseEntity {
-    @Column(nullable = false, length = 50)
+    @Column(nullable = false, length = 100)
     private String username;
 
     @Column(nullable = false, unique = true)
